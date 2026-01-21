@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destination Travel Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            color: #ffffff;
+            background: url('1.jpg') no-repeat center center fixed;
+            background-size: cover;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(30px);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            color: #000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(30px);
+
+        }
+
+        nav a {
+            color: rgb(0, 0, 0);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+            transition: 0.3s;
+
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 20px;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+
+        }
+
+        aside {
+            background: rgb(140, 154, 255);
+            padding: 15px;
+            border-radius: 10px;
+            
+
+        }
+
+        aside h3,
+        aside h4 {
+            color: #000;
+            margin-bottom: 15px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scroll-behavior: smooth;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, rgba(255, 0, 150, 0.3), rgba(0, 200, 255, 0.3));
+            opacity: 0.4;
+            transition: opacity 0.5s;
+
+        }
+
+        .card:hover::after {
+            opacity: 0.7;
+        }
+
+        .card img {
+            width: 100%;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .card p {
+            padding: 10px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.4);
+            margin-top: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 0, 150, 0.2), rgba(0, 200, 255, 0.2));
+            z-index: 1;
+        }
+
+        .pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+            margin-bottom: 25px;
+        }
+
+        .pill {
+            background: rgba(0, 0, 0, 0.973);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            padding: 15px 20px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            display: inline-block;
+        }
+
+        .pill:hover {
+            background: rgb(60, 70, 255);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>WanderScape</h1>
+        <p>Explore Dream Destinations Around the Globe</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Destinations</a>
+        <a href="#">Packages</a>
+        <a href="#">Experiences</a>
+        <a href="#">Gallery</a>
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <main>
+        <aside>
+            <h3>Travel Filters</h3>
+            <ul>
+                <li><input type="checkbox"> Beaches</li>
+                <li><input type="checkbox"> Mountains</li>
+                <li><input type="checkbox"> Cities</li>
+            </ul>
+            <h4>Why Choose Us</h4>
+            <ul>
+                <li>Handpicked destinations</li>
+                <li>Affordable travel packages</li>
+                <li>Trusted travel guides</li>
+                <li>Memorable experiences</li>
+            </ul>
+        </aside>
+
+        <section class="gallery">
+            <div class="card">
+                <img src="paris.jpg" alt="Paris">
+                <p>Paris, France</p>
+            </div>
+            <div class="card">
+                <img src="tokyo.jpg" alt="Tokyo">
+                <p>Tokyo, Japan</p>
+            </div>
+            <div class="card">
+                <img src="NYK.jpg" alt="New York">
+                <p>New York, USA</p>
+            </div>
+            <div class="card">
+                <img src="bali.jpg" alt="Bali">
+                <p>Bali, Indonesia</p>
+            </div>
+            <div class="card">
+                <img src="china.jpg" alt="China">
+                <p>Great Wall, China</p>
+            </div>
+            <div class="card">
+                <img src="mum.jpg" alt="Mumbai">
+                <p>Mumbai, India</p>
+            </div>
+        </section>
+
+        <section class="gallery">
+            <div class="card">
+                <img src="grc.jpg" alt="Santorini">
+                <p>Santorini, Greece</p>
+            </div>
+            <div class="card">
+                <img src="swiss.jpg" alt="Swiss Alps">
+                <p>Swiss Alps</p>
+            </div>
+            <div class="card">
+                <img src="dub1.jpg" alt="Dubai">
+                <p>Dubai, UAE</p>
+            </div>
+            <div class="card">
+                <img src="mal.jpg" alt="Maldives">
+                <p>Maldives</p>
+            </div>
+            <div class="card">
+                <img src="rome.jpg" alt="Rome">
+                <p>Rome, Italy</p>
+            </div>
+            <div class="card">
+                <img src="london.jpg" alt="London">
+                <p>London, UK</p>
+            </div>
+        </section>
+
+        <aside>
+            <h4>Popular Travel Themes</h4>
+            <div class="pill-container">
+                <div class="pill">Honeymoon Trips</div>
+                <div class="pill">Adventure Tours</div>
+                <div class="pill">Luxury Escapes</div>
+                <div class="pill">Family Vacations</div>
+                <div class="pill">Solo Travel</div>
+                <div class="pill">Backpacking</div>
+                <div class="pill">Weekend Getaways</div>
+                <div class="pill">Beach Holidays</div>
+                <div class="pill">Cultural Tours</div>
+                <div class="pill">Wildlife Safaris</div>
+            </div>
+
+
+
+            <section class="gallery">
+                <div class="card">
+                    <img src="europe.jpg">
+                    <p>Europe Tour</p>
+                </div>
+                <div class="card">
+                    <img src="is.jpg">
+                    <p>Island Getaway</p>
+                </div>
+                <div class="card">
+                    <img src="mou.jpg">
+                    <p>Mountain Escape</p>
+                </div>
+                <div class="card">
+                    <img src="city.jpg">
+                    <p>City Explorer</p>
+                </div>
+                <div class="card">
+                    <img src="grc1.jpg">
+                    <p>Santorini, Greece</p>
+                </div>
+                <div class="card">
+                    <img src="london.jpg">
+                    <p>London, UK</p>
+                </div>
+                <div class="card">
+                    <img src="kas.jpg">
+                    <p>Kashi, India</p>
+                </div>
+                <div class="card">
+                    <img src="swiss.jpg">
+                    <p>Swiss Alps</p>
+                </div>
+                <div class="card">
+                    <img src="jap.jpg">
+                    <p>Japan Tour</p>
+                </div>
+                <div class="card">
+                    <img src="aus.jpg">
+                    <p>Australia tour</p>
+                </div>
+                <div class="card">
+                    <img src="russ.jpg">
+                    <p>Russia tour</p>
+                </div>
+                <div class="card">
+                    <img src="iran.jpg">
+                    <p>Iran tour</p>
+                </div>
+
+            </section>
+        </aside>
+
+
+
+    </main>
+
+    <footer>
+        <p>© 2026 WanderScape — Travel. Explore. Repeat.</p>
+    </footer>
+
+</body>
+
+</html>
